@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tableaux de bord{% endblock %}
+{% block script %}dashboard/view_dashboard.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Tableaux de bord</div>
+            <div class="filter-page">
+                <form method="POST" class="select-group">
+                    {% csrf_token %}
+                    <select name="store" id="store" class="form-select" onchange="this.form.submit()">
+                        <option value="" {% if selected_store == ""%}selected{% endif %} disabled>-- Sélectionner une magasin --</option>
+                        {% for store in stores%}
+                            <option value="{{store.id}}" {% if selected_store == store.id %}selected{% endif %}>{{store.name}}</option>
+                        {% endfor %}
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card income-card">
+                    <h3>Total Revenu</h3>
+                    <p class="value">{{ total_revenue }} KMF</p>
+
+                    {% if revenue_change_percent_raw is not None %}
+                        <span class="percentage {% if revenue_change_percent_raw > 0 %}positive{% else %}negative{% endif %}">
+                            {{ revenue_change_percent }} par rapport au mois dernier
+                        </span>
+                    {% else %}
+                        <span class="percentage neutral">Pas de données le mois dernier</span>
+                    {% endif %}
+                </div>
+                <div class="card profit-card">
+                    <h3>Bénéfice</h3>
+                    <p class="value">{{ total_profit }} KMF</p>
+                    {% if profit_change_percent_raw is not None %}
+                        <span class="percentage {% if profit_change_percent_raw < 0 %}negative{% elif profit_change_percent_raw > 0 %}positive{% else %}neutral{% endif %}">
+                            {{ profit_change_percent }} par rapport au mois dernier
+                        </span>
+                    {% else %}
+                        <span class="percentage neutral">Pas de données le mois dernier</span>
+                    {% endif %}
+                </div>
+                <div class="card views-card">
+                    <h3>Total Commande</h3>
+                    <p class="value">{{ total_order_amount }} KMF</p>
+                    {% if order_change_percent_raw is not None %}
+                        <span class="percentage {% if order_change_percent_raw < 0 %}negative{% elif order_change_percent_raw > 0 %}positive{% else %}neutral{% endif %}">
+                            {{ order_change_percent }} par rapport au mois dernier
+                        </span>
+                    {% else %}
+                        <span class="percentage neutral">Pas de données le mois dernier</span>
+                    {% endif %}
+                </div>
+                <div class="card conversion-card">
+                    <h3>Total Vente</h3>
+                    <p class="value">{{ total_sale }} KMF</p>
+                    {% if sales_change_percent_raw is not None %}
+                        <span class="percentage {% if sales_change_percent_raw < 0 %}negative{% elif sales_change_percent_raw > 0 %}positive{% else %}neutral{% endif %}">
+                            {{ sales_change_percent }}
+                            par rapport au mois dernier
+                        </span>
+                    {% else %}
+                        <span class="percentage neutral">Pas de données le mois dernier</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="revenue-card">
+                    <input type="hidden" id="formatted_monthly_sale" value='{{ formatted_monthly_sale_json }}'>
+                    <div class="card shadow-sm">
+                        <h6>Évolution des ventes (mensuel)</h6>
+                        <canvas id="saleChart"></canvas>
+                        <p id="noDataMessage" style="display:none; color: red; text-align:center; margin-top: 1rem;">
+                            Pas de données de revenu à afficher.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <input type="hidden" id="storeJson" value='{{ storeJson }}'>
+                    <div class="card shadow-sm">
+                        <div class="title-card">
+                            <h6>Bénéfice réalisé par magasin</h6>
+                            <img src="{% static 'img/icons/bootstrap-icons-1.13.1/download.svg' %}" class="nav-icon" alt="download" id="download">
+                        </div>
+                        <div class="category-responsive">
+                            <table class="table">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="table-th">Nom du magasin</th>
+                                        <th class="table-th">Catégorie</th>
+                                        <th class="table-th">Total Revenu</th>
+                                        <th class="table-th">Bénéfice</th>
+                                        <th class="table-th">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for profit in storeprofits %}
+                                        <tr class="user-row">
+                                            <td class="table-td">{{profit.store}}</td>
+                                            <td class="table-td">{{profit.category}}</td>
+                                            <td class="table-td">{{profit.revenue}} KMF</td>
+                                            <td class="table-td">{{profit.profit}} KMF</td>
+                                            <td class="table-td">
+                                                <a href="{% url 'detail_dashboard' profit.store profit.category%}">
+                                                    <img src="{% static 'img/icons/bootstrap-icons-1.13.1/eye-fill.svg' %}" alt="Password Icon" class="action-icon">
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="sale-card">
+                    <input type="hidden" id="profitBar" value='{{ profitJson }}'>
+                    <div class="card shadow-sm">
+                        <h6>Répartition des Revenus et Profits</h6>
+                        <canvas id="profitBarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="sale-card">
+                    <input type="hidden" id="revenuePie" value='{{ profitJson }}'>
+                    <div class="card shadow-sm">
+                        <h6>Répartition des Ventes et Profits</h6>
+                        <canvas id="revenuePieChart"></canvas>
+                    </div>
+                </div>
+                <div class="sale-card">
+                    <div class="card shadow-sm">
+                        <input type="hidden" id="orderData" value='{{ profitJson }}'>
+                        <h6>Répartition des Commandes et Profits</h6>
+                        <canvas id="orderChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>  
+</div>
+{% endblock %}

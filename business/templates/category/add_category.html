@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}ajouter une catégorie{% endblock %}
+{% block script %}category/add_category.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Ajouter une catégorie</div>
+        </div>
+
+        <form class="add-form" method="POST">
+            {% csrf_token %}
+            
+            {% if error_message %}
+                <div class="alert alert-danger w-100" role="alert">
+                    {{ error_message }}
+                </div>
+                <script>
+                    setTimeout(function () {
+                        window.location.href = "{% url 'add_category' %}";
+                    }, 3000);
+                </script>
+            {% endif %}
+
+            <div class="form-container">
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label for="name">Nom du catégorie</label>
+                        <input type="text" name="name" id="name" class="form-control" required autocomplete="off">
+                    </div>
+                    <fieldset class="subcategory-fieldset" id="subcategory-fieldset">
+                        <legend><strong>Sous-catégories</strong></legend>
+                        <div id="subcategory" class="subcategory mt-2"></div>
+                    </fieldset>
+                    <button id="add-subcategory-btn" class="add-subcategory-btn mt-2">+ Ajouter une sous-catégorie</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-add">Sauvegarder</button>
+        </form>
+    </div>  
+</div>
+{% endblock %}

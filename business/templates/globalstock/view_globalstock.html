@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}gestion logistique de l'entrepôt général{% endblock %}
+{% block script %}globalstock/view_globalstock.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Inventaire des produits</div>
+        </div>
+        <div class="user-controls">
+            <div class="input-group">
+                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/search.svg' %}" alt="Search Icon" class="input-icon">
+                <input type="search" placeholder="Rechercher un produit ..." id="search">
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table" id="globalstocks-list">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="table-th">Date</th>
+                        <th class="table-th">Produit</th>
+                        <th class="table-th">Quantite</th>
+                        <th class="table-th">Prix unitaire</th>
+                        <th class="table-th">Prix d'Achat</th>
+                        <th class="table-th">Coût de transport</th>
+                        <th class="table-th">Douane</th>
+                        <th class="table-th">Seuil d'alerte</th>
+                        <th class="table-th">Stock Entrant</th>
+                        <th class="table-th">Stock Sortant</th>
+                        <th class="table-th"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stock in globalstocks %}
+                        <tr class="user-row">
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.date|date:"d F Y"}}</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.product.name}}</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.quantity}}</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.selling_price}} KMF</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.purchase_price}} KMF</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.transport_cost}} KMF</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.customs_duty}} KMF</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.stock_alert}}</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.stock_in}}</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}>{{stock.stock_out}}</td>
+                            <td class="table-td" {% if stock.quantity == 0 %}style="color:#E05447;"{% elif stock.quantity <= stock.stock_alert %}style="color:#FF9D00;"{% endif %}></td>
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div> 
+    </div>  
+</div>
+{% endblock %}

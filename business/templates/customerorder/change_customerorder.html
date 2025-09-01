@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}changer la commande{% endblock %}
+{% block script %}customerorder/change_customerorder.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Changer la commande</div>
+        </div>
+        <form class="add-form" method="POST" enctype="multipart/form-data">
+            {% if error_message %}
+                <div class="alert alert-danger w-100" role="alert">
+                    {{ error_message }}
+                </div>
+                <script>
+                    setTimeout(function () {
+                        window.location.href = "{% url 'change_customerorder' order.id%}";
+                    }, 3000);
+                </script>
+            {% endif %}
+            {% csrf_token %}
+            <div class="form-container">
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label for="store">Entrepôt</label>
+                        <select name="store" id="store" class="form-select">
+                            {% for store in stores%}
+                                <option value="{{store.id}}" {% if order.store.id == store.id%}selected{% endif %}>{{store.name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product">Nom du produit</label>
+                        <select name="product" id="product" class="form-select" required>
+                                
+                        </select>
+                        <input type="hidden" id="product_name" value="{{order.product_name}}">
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn-add" id="add-product">Ajouter un produit</button>
+                    </div>
+                    
+                    <div class="form-group" id="purchase_price-div">
+                        <label for="purchase_price">Prix d'Achat</label>
+                        <input type="number" step="0.01" name="purchase_price" id="purchase_price" class="form-control" autocomplete="off" value="{{order.purchase_price}}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="selling_price">Prix unitaire</label>
+                        <input type="number" step="0.01" name="selling_price" id="selling_price" class="form-control" required autocomplete="off" value="{{order.selling_price}}">
+                    </div>
+            
+                    <div class="form-group">
+                        <label for="quantity">Quantité</label>
+                        <input type="number" name="quantity" id="quantity" class="form-control" required autocomplete="off" value="{{order.quantity}}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deposit_amount">Montant de l'acompte</label>
+                        <input type="number" step="0.01" name="deposit_amount" id="deposit_amount" class="form-control" required autocomplete="off" value="{{order.deposit_amount}}">
+                    </div>
+
+                    <div class="form-group" id="transport_cost-div">
+                        <label for="transport_cost">Coût de transport</label>
+                        <input type="number" step="0.01" name="transport_cost" id="transport_cost" class="form-control" autocomplete="off" value="{{order.transport_cost}}">
+                    </div>
+
+                    <div class="form-group" id="customs_duty-div">
+                        <label for="customs_duty">Douane</label>
+                        <input type="number" step="0.01" name="customs_duty" id="customs_duty" class="form-control" autocomplete="off" value="{{order.customs_duty}}">
+                    </div>
+                </div>
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label for="ordered_at">Date</label>
+                        <input type="date" name="ordered_at" id="ordered_at" class="form-control" required autocomplete="off" value="{{order.ordered_at|date:'Y-m-d'}}">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Nom du catégorie</label>
+                        <select name="category" id="category" class="form-select" required>
+                                
+                        </select>
+                        <input type="hidden" id="category_id" value="{{order.category.id}}">
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn-add" id="add-category">Ajouter une catégorie</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subcategory">Nom du sous-catégorie</label>
+                        <select name="subcategory" id="subcategory" class="form-select" required>
+                        </select>
+                        <input type="hidden" id="subcategory_id" value="{{order.subcategory.id}}">
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn-add" id="add-subcategory">Ajouter une sous-catégorie</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="client">Client</label>
+                        <select name="client" id="client" class="form-select" required>
+                                
+                        </select>
+                        <input type="hidden" id="client_id" value="{{order.client.id}}">
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn-add" id="add-client">Ajouter un client</button>
+                        <button type="button" class="btn-update" id="update-client">Modifier le client</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="full_name">Nom et prénom</label>
+                        <input type="text" id="full_name" class="form-control" readonly autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">N° Téléphone</label>
+                        <input type="number" id="phone" class="form-control" readonly autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-add">Sauvegarder</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

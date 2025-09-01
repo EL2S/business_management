@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tableaux de bord{% endblock %}
+{% block script %}dashboard/detail_dashboard.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <a href="{% url 'view_dashboard' %}" class="d-flex align-items-center gap-2" style="text-decoration: none;">
+                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/arrow-left.svg' %}" alt="Retour" style="width: 20px; height: 20px;">
+                <span class="title-page">Retour au tableau de bord</span>
+            </a>
+            <div class="filter-page">
+                <div class="select-group">
+                    <select class="form-select" disabled>
+                        <option selected>{{store}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="subcategory-card">
+                    <div class="card shadow-sm">
+                        <div class="title-card">
+                            <h6>Bénéfice réalisé par rapport au Catégorie {{ category }}</h6>
+                        </div>
+                        <div class="subcategory-responsive">
+                            <table class="table">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="table-th">Sous-catégorie</th>
+                                        <th class="table-th">Total Revenu</th>
+                                        <th class="table-th">Bénéfice</th>
+                                        <th class="table-th" style="width: 1px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subcategories-list">
+                                    {% for profit in storeprofits %}
+                                        <tr class="user-row subcategory-name" data-subcategory="{{profit.subcategory}}" data-store="{{store}}" data-category="{{category}}">
+                                            <td class="table-td">{{profit.subcategory}}</td>
+                                            <td class="table-td">{{profit.revenue}} KMF</td>
+                                            <td class="table-td">{{profit.profit}} KMF</td>
+                                            <td class="table-td" style="width: 1px;"></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" id="product-card">
+                    <div class="card shadow-sm">
+                        <div class="title-card">
+                            <h6 id="title-subcategory">Bénéfice réalisé par rapport au </h6>
+                        </div>
+                        <div class="product-responsive">
+                            <table class="table">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="table-th">Produit</th>
+                                        <th class="table-th">Total Revenu</th>
+                                        <th class="table-th">Bénéfice</th>
+                                        <th class="table-th" style="width: 1px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="products-list">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>  
+</div>
+{% endblock %}

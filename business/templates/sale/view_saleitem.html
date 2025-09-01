@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Gestion des articles de vente{% endblock %}
+{% block script %}sale/view_saleitem.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Liste des articles de vente</div>
+        </div>
+        <div class="user-controls">
+            <div class="input-group">
+                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/search.svg' %}" alt="Search Icon" class="input-icon">
+                <input type="search" placeholder="Rechercher une article ..." id="search">
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table" id="items-list">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="table-th">Référence du vente</th>
+                        <th class="table-th">Produit</th>
+                        <th class="table-th">Prix unitaire</th>
+                        <th class="table-th">Quantité</th>
+                        <th class="table-th">Prix total</th>
+                        <th class="table-th">bénéfice</th>
+                        <th class="table-th"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr class="user-row">
+                        <td class="table-td">{{ item.sale.reference }}</td>
+                        <td class="table-td">{{ item.product.name }}</td>
+                        <td class="table-td">{{ item.selling_price }} KMF</td>
+                        <td class="table-td">{{ item.quantity }}</td>
+                        <td class="table-td">{{ item.total_price }} KMF</td>
+                        <td class="table-td">{{ item.profit }} KMF</td>
+                        <td class="table-td"></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div> 
+    </div>  
+</div>
+{% endblock %}

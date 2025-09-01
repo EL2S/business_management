@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Retours de commandes clients ou de ventes{% endblock %}
+
+{% block script %}productreturn/view_productreturn.js{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Liste des retours de commandes clients ou de ventes</div>
+        </div>
+
+        <div class="user-controls">
+            <div class="input-group">
+                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/search.svg' %}" alt="Icône de recherche" class="input-icon">
+                <input type="search" placeholder="Rechercher un retour..." id="search">
+            </div>
+            {% if 'business.add_productreturn' in user.get_all_permissions %}
+            <div class="input-group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-plus-lg input-icon fw-bold" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                </svg>
+                <a href="{% url 'add_productreturn' %}" class="add-user-link">Nouveau retour</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="table-responsive">
+            <table class="table" id="productreturns-list">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="table-th">Date</th>
+                        <th class="table-th">Nom du magasin</th>
+                        <th class="table-th">Référence</th>
+                        <th class="table-th">Montant total concerné</th>
+                        <th class="table-th">Montant remboursé</th>
+                        <th class="table-th">Type de retour</th>
+                        <th class="table-th">Motif</th>
+                        <th class="table-th">Créé par</th>
+                        {% if 'business.delete_productreturn' in user.get_all_permissions%}
+                            <th class="text-center">Action</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for productreturn in productreturns %}
+                        <tr class="user-row">
+                            <td class="table-td">{{ productreturn.returned_at|date:"d F Y" }}</td>
+                            <td class="table-td">{{ productreturn.store.name }}</td>
+                            <td class="table-td">{{ productreturn.reference }}</td>
+                            <td class="table-td">{{ productreturn.total_amount }} KMF</td>
+                            <td class="table-td">{{ productreturn.refund_amount }} KMF</td>
+                            <td class="table-td">{{ productreturn.return_type }}</td>
+                            <td class="table-td">{{ productreturn.reason }}</td>
+                            <td class="table-td">{{ productreturn.created_by.username }}</td>
+                            {% if 'business.delete_productreturn' in user.get_all_permissions%}
+                                <td class="table-td">
+                                    <a href="javascript:void(0)" class="delete" data-id="{{ productreturn.id }}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="red" class="bi bi-trash-fill action-icon" viewBox="0 0 16 16">
+                                            <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
+                                        </svg>
+                                    </a>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>  
+</div>
+{% endblock %}

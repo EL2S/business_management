@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Gestion des commandes{% endblock %}
+{% block script %}customerorder/view_customerorder.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Liste des commandes</div>
+        </div>
+        <div class="user-controls">
+            <div class="input-group">
+                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/search.svg' %}" alt="Search Icon" class="input-icon">
+                <input type="search" placeholder="Rechercher un point de vente ..." id="search">
+            </div>
+            {% if 'business.add_customerorder' in user.get_all_permissions%}
+            <div class="filter-group">
+                {% if 'business.view_customerorder' in user.get_all_permissions or 'business.add_customerorder' in user.get_all_permissions%}
+                <div class="input-group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-plus-lg input-icon fw-bold" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                    </svg>
+                    <a href="{% url 'add_customerorder' %}" class="add-user-link">Nouvelle Commande</a>
+                </div>
+                {% endif %}
+                {% if 'business.view_customerorder' in user.get_all_permissions%}
+                <div class="input-group d-none" id="btn-to-print">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-printer-fill input-icon fw-bold" viewBox="0 0 16 16">
+                        <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
+                        <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+                    </svg>
+                    <a href="javascript:void(0)" class="btn-to-print">Impression</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="table-responsive">
+            <table class="table" id="orders-list">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="table-th">Date</th>
+                        <th class="table-th">Nom du magasin</th>
+                        <th class="table-th">Référence</th>
+                        <th class="table-th">Client</th>
+                        <th class="table-th">Nom du produit</th>
+                        <th class="table-th">Catégorie</th>
+                        <th class="table-th">Sous-catégorie</th>
+                        <th class="table-th">Quantité</th>
+                        <th class="table-th">Prix unitaire</th>
+                        <th class="table-th">Prix d'Achat</th>
+                        <th class="table-th">Coût de transport</th>
+                        <th class="table-th">Douane</th>
+                        <th class="table-th">Montant de l'acompte</th>
+                        <th class="table-th">Commande complétée</th>
+                        <th class="table-th">Créé par</th>
+                        {% if 'business.change_customerorder' in user.get_all_permissions or 'business.delete_customerorder' in user.get_all_permissions %}
+                            <th class="text-center">Action</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr class="user-row to-print" data-order_id="{{order.id}}">
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.ordered_at|date:"d F Y"}}</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.store.name }}</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.reference }}</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>Nom et prénom : {{ order.client.first_name }} {{ order.client.last_name }} N° Téléphone : {{ order.client.phone }}</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.product_name }}</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.category.name }}</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.subcategory.name }}</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.quantity }}</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.selling_price }} KMF</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.purchase_price }} KMF</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.transport_cost }} KMF</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.customs_duty }} KMF</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.deposit_amount }} KMF</td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>
+                            {% if order.is_completed %}
+                                Oui
+                            {% else %}
+                                Nom
+                            {% endif %}
+                        </td>
+                        <td class="table-td" {% if order.is_completed == False %}style="color : #FF9D00"{% endif %}>{{ order.created_by.username }}</td>
+                        {% if 'business.change_customerorder' in user.get_all_permissions or 'business.delete_customerorder' in user.get_all_permissions %}
+                            <td class="table-td">
+                                {% if 'business.change_customerorder' in user.get_all_permissions %}
+                                    <a href="javascript:void(0)" class="completed" data-quantity="{{order.quantity}}" data-id="{{order.id}}" data-depositamount="{{order.deposit_amount}}" data-iscompleted="{{order.is_completed}}" data-sellingprice="{{order.selling_price}}">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            width="16" height="16"
+                                            fill="currentColor"
+                                            class="bi bi-bag-check-fill action-icon text-primary"
+                                            viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd"
+                                                d="M10.5 3.5a2.5 2.5 0 0 0-5 0V4h5zm1 0V4H15v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4h3.5v-.5a3.5 3.5 0 1 1 7 0m-.646 5.354a.5.5 0 0 0-.708-.708L7.5 10.793 6.354 9.646a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0z"/>
+                                        </svg>
+                                    </a>
+                                    {% if order.is_completed %}
+                                        <a href="javascript:void(0)" class="change">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="green" class="bi bi-pencil-square action-icon" viewBox="0 0 16 16">
+                                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                                            </svg>
+                                        </a>
+                                    {% else %}
+                                        <a href="{% url 'change_customerorder' order.id %}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="green" class="bi bi-pencil-square action-icon" viewBox="0 0 16 16">
+                                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                                            </svg>
+                                        </a>
+                                    {% endif %}
+                                {% endif %}
+                                {% if 'business.delete_customerorder' in user.get_all_permissions %}
+                                    <a href="javascript:void(0)" class="delete" data-id="{{ order.id }}" data-iscompleted="{{order.is_completed}}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="red" class="bi bi-trash-fill action-icon" viewBox="0 0 16 16">
+                                            <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
+                                        </svg>
+                                    </a>
+                                {% endif %}
+                            </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div> 
+    </div>  
+</div>
+{% endblock %}

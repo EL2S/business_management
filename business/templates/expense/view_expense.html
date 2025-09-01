@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}gestion des dépenses{% endblock %}
+
+{% block script %}expense/view_expense.js{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Liste des dépenses</div>
+        </div>
+
+        <div class="user-controls">
+            <div class="input-group">
+                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/search.svg' %}" alt="Icône de recherche" class="input-icon">
+                <input type="search" placeholder="Rechercher une dépense..." id="search">
+            </div>
+            {% if 'business.add_expense' in user.get_all_permissions %}
+            <div class="input-group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-plus-lg input-icon fw-bold" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                </svg>
+                <a href="{% url 'add_expense' %}" class="add-user-link">Nouvelle Dépense</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="table-responsive">
+            <table class="table" id="expenses-list">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="table-th">Date</th>
+                        <th class="table-th">Nom du magasin</th>
+                        <th class="table-th">Type de dépense</th>
+                        <th class="table-th">Montant</th>
+                        <th class="table-th">Créé par</th>
+                        <th class="table-th">Motif</th>
+                        {% if 'business.delete_expense' in user.get_all_permissions or 'business.change_expense' in user.get_all_permissions %}
+                            <th class="text-center">Action</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for expense in expenses %}
+                        <tr class="user-row">
+                            <td class="table-td">{{expense.date|date:"d F Y"}}</td>
+                            <td class="table-td">{{expense.store.name}}</td>
+                            <td class="table-td">{{expense.expense_type}}</td>
+                            <td class="table-td">{{expense.amount}} KMF</td>
+                            <td class="table-td">{{expense.created_by.username}}</td>
+                            <td class="table-td">{{expense.description}}</td>
+                            {% if 'business.delete_expense' in user.get_all_permissions or 'business.change_expense' in user.get_all_permissions %}
+                                <td class="table-td">
+                                    {% if 'business.change_expense' in user.get_all_permissions %}
+                                        <a href="{% url 'change_expense' expense.id %}" class="change">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="green" class="bi bi-pencil-square action-icon" viewBox="0 0 16 16">
+                                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                                            </svg>
+                                        </a>
+                                    {% endif %}
+                                    {% if 'business.delete_expense' in user.get_all_permissions %}
+                                        <a href="javascript:void(0)" class="delete" data-id="{{ expense.id }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="red" class="bi bi-trash-fill action-icon" viewBox="0 0 16 16">
+                                                <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
+                                            </svg>
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>  
+</div>
+{% endblock %}

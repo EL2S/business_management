@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}gestion des ventes - caisse{% endblock %}
+{% block script %}salespos/view_salespos.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Liste des produits</div>
+        </div>
+        <div class="user-controls">
+            <div class="input-group">
+                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/search.svg' %}" alt="Search Icon" class="input-icon">
+                <input type="search" placeholder="Rechercher par nom ou code barre ..." id="search">
+            </div>
+            {% if 'business.view_sale' in user.get_all_permissions%}
+            <div class="input-group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-plus-lg input-icon fw-bold" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                </svg>
+                <a href="javascript:void(0)" class="add-user-link" id='new_order'>Nouvelle commande</a>
+            </div>
+            {% endif %}
+        </div>
+        <div class="categorie">
+            <ul class="categorie-nav">
+                {% for category in categories%}
+                <li class="categorie-item" id-category="{{category.id}}">
+                    <span class="categorie-text">{{category.name}}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="subcategorie">
+            <ul class="subcategorie-nav">
+            </ul>
+        </div>
+        <div class="computer-printer-responsive">
+            <div class="computers-printers">
+            </div>
+            <div class="pagination"></div>
+        </div>
+    </div>
+    <div class="cart-wrapper">
+    </div>
+</div>
+<div id="invoice-container"></div>
+
+{% endblock %}

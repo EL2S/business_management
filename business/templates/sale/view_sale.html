@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Gestion des ventes{% endblock %}
+{% block script %}sale/view_sale.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Liste des ventes</div>
+        </div>
+        <div class="user-controls">
+            <div class="input-group">
+                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/search.svg' %}" alt="Search Icon" class="input-icon">
+                <input type="search" placeholder="Rechercher une vente ..." id="search">
+            </div>
+            <form method="POST" class="select-group">
+                {% csrf_token %}
+                <select name="payment_status" id="payment_status" class="form-select" onchange="this.form.submit()">
+                    <option value="" selected disabled>-- Sélectionner l'état du paiement --</option>
+                    <option value="fully_paid" {% if selected_status == 'fully_paid' %}selected{% endif %}>Totalement payé</option>
+                    <option value="partially_paid" {% if selected_status == 'partially_paid' %}selected{% endif %}>Partiellement payé</option>
+                    <option value="unpaid" {% if selected_status == 'unpaid' %}selected{% endif %}>Non payé</option>
+                </select>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table" id="sales-list">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="table-th">Date</th>
+                        <th class="table-th">Référence</th>
+                        <th class="table-th">Nom du magasin</th>
+                        <th class="table-th">Montant brut</th>
+                        <th class="table-th">Remise appliquée</th>
+                        <th class="table-th">Montant net à payer</th>
+                        <th class="table-th">Montant payé</th>
+                        <th class="table-th">Entièrement payé</th>
+                        <th class="table-th">Créé par</th>
+                        {% if 'business.view_sale' in user.get_all_permissions %}
+                            <th class="text-center">Action</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales %}
+                    <tr class="user-row">
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>{{ sale.created_at|date:"d F Y à H:i"}}</td>
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>{{ sale.reference }}</td>
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>{{ sale.store.name }}</td>
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>{{ sale.total_amount }} KMF</td>
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>{{ sale.discount }} KMF</td>
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>{{ sale.total }} KMF</td>
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>{{ sale.amount_paid }} KMF</td>
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>
+                            {% if sale.is_fully_paid%}
+                                OUI
+                            {% else %}
+                                NOM
+                            {% endif %}
+                        </td>
+                        <td class="table-td" {% if sale.amount_paid == 0 %}style="color:#E05447;"{% elif sale.amount_paid < sale.total %}style="color:#FF9D00;"{% endif %}>{{ sale.created_by.username }}</td>
+                        {% if 'business.view_sale' in user.get_all_permissions %}
+                        <td class="table-td">
+                            <a href="{% url 'view_saleitem' sale.id %}">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/eye-fill.svg' %}" alt="Password Icon" class="action-icon">
+                            </a>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div> 
+    </div>  
+</div>
+{% endblock %}

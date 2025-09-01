@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Wassim auto parts - {% block title %}{% endblock %}</title>
+        <link rel="icon" href="{% static 'img/logo/favicon.png' %}">
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+        <link href="{% static 'css/jquery.dataTables.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/sweetalert2.min.css' %}" rel="stylesheet">
+        <meta name="description" content="SuperApp - Application moderne et performante.">
+        <meta name="author" content="Hafez Elassad Alhadhur">
+        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <aside >
+            <div class="aside-left">
+                <div class="title-aside">
+                    <span class="title-white">WASSIM</span>
+                    <span class="title-orange">AUTO PARTS</span>
+                </div>
+            </div>
+            <li class="aside-right">
+                <a href="javascript:void(0)" id="user-button" class="d-flex align-items-center">
+                    <span class="user-aside me-2">{{ first_name }} {{ last_name }}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-person-circle sidenav-icon" viewBox="0 0 16 16">
+                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                        <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                    </svg>
+                </a>
+                <div class="logout-nav" id="logout-nav">
+                    <ul class="nav-ul">
+                        <li class="nav-li">
+                            <a class="nav-a d-flex align-items-center" href="{% url 'logout' %}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-right sidenav-icon" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
+                                    <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
+                                </svg>
+                                <span class="user-aside">Se Déconnecter</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+        </aside>
+        
+        <main class="page-main">
+            <div class="navbar">
+                <ul class="navbar-nav">
+                    {% if 'business.view_dashboard' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_dashboard' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/house-fill.svg' %}" class="nav-icon" alt="Depense">
+                                <span class="nav-link-text">Tableaux de bord</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'auth.view_user' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_user' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/people-fill.svg' %}" class="nav-icon" alt="Utilisateurs">
+                                <span class="nav-link-text">Utilisateurs</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_globalstock' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_globalstock' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/box-seam-fill.svg' %}" class="nav-icon" alt="Stock global">
+                                <span class="nav-link-text">Entrepôt général</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_storestock' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_storestock' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/box-fill.svg' %}" class="nav-icon" alt="Stock en magasin">
+                                <span class="nav-link-text">Stock en magasin</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_store' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_store' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/building-fill.svg' %}" class="nav-icon" alt="Points de vente">
+                                <span class="nav-link-text">Points de vente</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_category' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_category' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/layers-fill.svg' %}" class="nav-icon" alt="Catégories">
+                                <span class="nav-link-text">Catégories</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_product' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_product' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/bag-fill.svg' %}" class="nav-icon" alt="Produits">
+                                <span class="nav-link-text">Produits</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_stockmovement' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_stockmovement' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/truck-front-fill.svg' %}" class="nav-icon" alt="Flux de l'entrepôt">
+                                <span class="nav-link-text">Flux de l'entrepôt</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_salespos' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_salespos' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/cart-plus-fill.svg' %}" class="nav-icon" alt="Ventes - Caisse">
+                                <span class="nav-link-text">Ventes - Caisse</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_sale' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_sale' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/cart-fill.svg' %}" class="nav-icon" alt="Ventes">
+                                <span class="nav-link-text">Ventes</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_customerorder' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_customerorder' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/clipboard-fill.svg' %}" class="nav-icon" alt="Commande Client">
+                                <span class="nav-link-text">Commande Client</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_productreturn' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_productreturn' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/arrow-repeat.svg' %}" class="nav-icon" alt="Retour Produit">
+                                <span class="nav-link-text">Retour Produit</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if 'business.view_expense' in user.get_all_permissions %}
+                        <li class="nav-item">
+                            <a href="{% url 'view_expense' %}" class="nav-link">
+                                <img src="{% static 'img/icons/bootstrap-icons-1.13.1/cash-stack.svg' %}" class="nav-icon" alt="Depense">
+                                <span class="nav-link-text">Dépenses</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+            {% block content %}{% endblock %}
+        </main>               
+        <script>      
+            document.addEventListener('DOMContentLoaded', function () {
+                const userButton = document.getElementById('user-button');
+                const logoutNav = document.getElementById('logout-nav');
+            
+                userButton.addEventListener('click', function () {
+                    logoutNav.style.display = logoutNav.style.display === 'block' ? 'none' : 'block';
+                });
+            
+                // Optionnel : refermer le menu si on clique ailleurs
+                document.addEventListener('click', function (e) {
+                    if (!userButton.contains(e.target) && !logoutNav.contains(e.target)) {
+                        logoutNav.style.display = 'none';
+                    }
+                });
+            });
+        </script>            
+        <script src="{% static 'js/base/jquery-3.6.0.min.js' %}"></script>
+        <script src="{% static 'js/base/jquery.dataTables.min.js' %}"></script>
+        <script src="{% static 'js/base/bootstrap.bundle.min.js' %}"></script>
+        <script src="{% static 'js/base/navbar.js' %}"></script>
+        <script src="{% static 'js/base/sweetalert2.min.js' %}"></script>
+        <script src="{% static 'js/base/chart.js' %}"></script>
+        <script src="{% static 'js/business/' %}{% block script %}{% endblock %}"></script>
+    </body>
+</html>

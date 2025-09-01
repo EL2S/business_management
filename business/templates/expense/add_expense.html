@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}ajouter une commende{% endblock %}
+{% block script %}expense/add_expense.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Ajouter une commende</div>
+        </div>
+        <form class="add-form" method="POST" enctype="multipart/form-data">
+            {% if error_message %}
+                <div class="alert alert-danger w-100" role="alert">
+                    {{ error_message }}
+                </div>
+                <script>
+                    setTimeout(function () {
+                        window.location.href = "{% url 'add_expense' %}";
+                    }, 3000);
+                </script>
+            {% endif %}
+            {% csrf_token %}
+            <div class="form-container">
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" name="date" id="date" class="form-control" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="store">Nom du magasin</label>
+                        <select name="store" id="store" class="form-select" required>
+                            {% for store in stores %}
+                                <option value="{{store.id}}">{{store.name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense_type">Type de dépense</label>
+                        <select name="expense_type" id="expense_type" class="form-select" required>
+                            <option value="Paiement d'employé">Paiement d'employé</option>
+                            <option value="Dépense de la boutique">Dépense de la boutique</option>
+                        </select>
+                    </div>
+            
+                    <div class="form-group">
+                        <label for="amount">Montant</label>
+                        <input type="number" step="0.01" name="amount" id="amount" class="form-control" required autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label for="description">Motif</label>
+                        <textarea name="description" id="description" class="form-control description" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-add">Sauvegarder</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
